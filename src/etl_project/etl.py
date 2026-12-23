@@ -1,7 +1,8 @@
+import os
 import pandas as pd
 import requests as rqs
 from datetime import datetime
-from conection import conexao, criar_tabela
+from etl_project.conection import conexao, criar_tabela
 import time
 from dotenv import load_dotenv
 
@@ -27,7 +28,6 @@ def transform(apiResponse):
     ticker = apiResponse['data']['base']
     timestamp = datetime.now()
 
-    brl = cotacaoDolarReal['USDBRL']['codein']
     cotacaoVenda = float(cotacaoDolarReal['USDBRL']['ask'])
 
     amountBrl = amount * cotacaoVenda
@@ -47,7 +47,7 @@ def transform(apiResponse):
 
 def load(conexao, dataFrame):
     dataFrame.to_sql(
-        name=os.getenv('NAME_TABLE'),
+        name=os.getenv('DB_TABLE'),
         con=conexao,
         if_exists="append",
         index=False
@@ -66,8 +66,7 @@ while True:
         if dados:
             df = transform(dados)
             print(f"\nDados: {df}")
-            responseDB = load(conexao(), df)
-            print(responseDB)
+            print(load(conexao(), df))
         time.sleep(5)
 
     except KeyboardInterrupt:
@@ -76,5 +75,5 @@ while True:
 
     except Exception as e:
         print(f"Erro durante a execução: {e}")
-        time.sleep(5) # Atualiza a cada 10 min
+        time.sleep(5)
 
