@@ -3,12 +3,17 @@ import streamlit as stl
 import pandas as pd
 import time
 import plotly.express as px
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 @stl.cache_data(ttl=1) # Fica em cache por 1 minutos
 def extractToGrafic():
+    tabela = os.getenv('DB_TABLE')
     engine = conexao()
 
-    df = pd.read_sql("SELECT * FROM cotacao_crypto", engine)
+    df = pd.read_sql(f"SELECT * FROM {tabela}", engine)
     df.rename(columns={'crypto': 'Ticker', 'amount': 'Cotação em Dolar', 'amount_brl': 'Cotação em Real', 'timestamp':'Data e Hora', 'id': 'ID'}, inplace=True)
 
     return df

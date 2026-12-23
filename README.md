@@ -66,6 +66,7 @@ As dependências declaradas no projeto podem ser consultadas em `pyproject.toml`
 - Python 3.13 ou superior
 - Poetry instalado
 - Servidor MySQL disponível
+- Banco de dados criado
 - Conexão com a internet para acessar as APIs
 
 ### 2. Instalar as dependências
