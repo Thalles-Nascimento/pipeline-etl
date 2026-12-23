@@ -1,4 +1,4 @@
-from conection import conexao
+from etl_project.conection import conexao
 import streamlit as stl
 import pandas as pd
 import time
@@ -33,6 +33,6 @@ stl.title('Dados do Bitcoin em Dolar e em Real - USD / BRL')
 stl.plotly_chart(fig, use_container_width=True, key="btc_brl_chart")
 stl.plotly_chart(figDolar, use_container_width=True, key="btc_dolar_chart")
 
-stl.caption(f"Última atualização: {pd.Timestamp.now().strftime('%H:%M:%S')} — atualiza a cada 10 min")
-time.sleep(5) # Atualiza a cada hora
+stl.caption(f"Última atualização: {pd.Timestamp.now().strftime('%H:%M:%S')}")
+time.sleep(5)
 stl.rerun()
