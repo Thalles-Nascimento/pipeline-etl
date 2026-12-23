@@ -12,11 +12,11 @@ load_dotenv()
 def conexao():
 
 # Criando a conexão com o Banco de Dados MySQL
-    host = os.getenv('HOST')
-    name_db = os.getenv('NAME')
-    user = os.getenv('USER_DB')
-    port = os.getenv('PORT')
-    password = os.getenv('PASSWORD')
+    host = os.getenv('DB_HOST')
+    name_db = os.getenv('DB_NAME')
+    user = os.getenv('DB_USER')
+    port = os.getenv('DB_PORT')
+    password = os.getenv('DB_PASSWORD')
 
 
     return create_engine(
@@ -25,9 +25,10 @@ def conexao():
 
 def criar_tabela(engine):
     metadata = MetaData()
+    tabela = os.getenv('DB_TABLE')
 
-    cotacao_crypto = Table(
-        "cotacao_crypto", metadata,
+    Table(
+        tabela, metadata,
         Column("id",              Integer,    primary_key=True, autoincrement=True),
         Column("crypto",          String(50), nullable=False),
         Column("amount",          Float,      nullable=False),
