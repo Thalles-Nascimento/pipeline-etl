@@ -15,7 +15,6 @@ def extractToGrafic():
 
     df = pd.read_sql(f"SELECT * FROM {tabela}", engine)
     df.rename(columns={'crypto': 'Ticker', 'amount': 'Cotação em Dolar', 'amount_brl': 'Cotação em Real', 'timestamp':'Data e Hora', 'id': 'ID'}, inplace=True)
-    df['Data e Hora'] = pd.to_datetime(df['Data e Hora']).dt.strftime('%d/%m/%y %H:%M:%S')
 
     return df
 
