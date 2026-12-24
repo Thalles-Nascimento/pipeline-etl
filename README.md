@@ -121,7 +121,7 @@ poetry run streamlit run src/etl_project/stream-lit-etl.py
 
 O painel ficará disponível no endereço informado pelo Streamlit, normalmente em `http://localhost:8501`.
 
-<!-- ## Issues/problemas que serão solucionados
+## Issues/problemas que serão solucionados
 
 - [ ] Transformar o código em módulos executáveis com funções `main()` em vez de iniciar o loop durante a importação.
 
@@ -141,8 +141,6 @@ O painel ficará disponível no endereço informado pelo Streamlit, normalmente 
 
 - [ ] Completar a configuração de empacotamento e documentar os comandos oficiais do projeto.
 
-- [ ] Adicionar `.env.example` para facilitar a configuração sem expor credenciais reais.
-
 - [ ] Documentar o esquema da tabela e a origem dos dados.
 
-- [ ] Tratar situações em que o banco não exista ou não esteja acessível no momento da inicialização. -->
+- [ ] Tratar situações em que o banco não exista ou não esteja acessível no momento da inicialização.
